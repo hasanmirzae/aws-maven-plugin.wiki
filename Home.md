@@ -37,28 +37,29 @@
 </build>
 ```
 ## Possible **common** configurations
+```xml
 <configuration>
-	<lambdaName>DemoLambda</lambdaName>
-	<region>eu-central-1</region>
-	<path>target/demo-lambda.jar</path>
+	<lambdaName>LAMBDA_NAME</lambdaName>
+	<region>AWS_REGION</region>
+	<path>PATH_TO_LAMBDA_JAR</path>
         <!-- credential profile in ~/.aws/credentials -->
-	<profile>hasanmirzae</profile>
+	<profile>CREDENTIAL_PROFILE</profile>
         <!-- you can put accessKey and secrecKey explicitly -->
         <accessKey>A_KEY</accessKey>
         <secretKey>A_SECRET</secretKey>
 </configuration>
-
+```
 ## Possible **updateLambda** goal configurations
+```xml
 <configuration>
-	<lambdaName>DemoLambda</lambdaName>
-	<region>eu-central-1</region>
-	<path>target/demo-lambda.jar</path>
-	<profile>hasanmirzae</profile>
+	<path>PATH_TO_LAMBDA_JAR</path>
 	<description>Some explanation</description>
 	<alias>DEV</alias>
+        <!-- Map of key/value variable as lambda environment variables -->
 	<variables>
 		<var1>val1</var1>
 		<someInt>123</someInt>
 		<someString>Some string variable</someString>
 	</variables>
 </configuration>
+```

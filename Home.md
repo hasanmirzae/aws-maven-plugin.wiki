@@ -36,7 +36,7 @@
 	</plugins>
 </build>
 ```
-## Possible **common** configurations
+Possible **common** configurations
 ```xml
 <configuration>
 	<lambdaName>LAMBDA_NAME</lambdaName>
@@ -49,17 +49,36 @@
         <secretKey>A_SECRET</secretKey>
 </configuration>
 ```
-## Possible **updateLambda** goal configurations
+Possible **updateLambda** goal configurations
 ```xml
 <configuration>
+        <!-- lambdaName required -->
+        <lambdaName>LAMBDA_NAME</lambdaName>
+        <!-- region required -->
+        <region>AWS_REGION</region>
+        <!-- path required -->
 	<path>PATH_TO_LAMBDA_JAR</path>
+        <!-- description optional -->
 	<description>Some explanation</description>
+        <!-- alias optional-->
 	<alias>DEV</alias>
-        <!-- Map of key/value variable as lambda environment variables -->
+        <!-- Map of key/value variable as lambda environment variables (optional) -->
 	<variables>
 		<var1>val1</var1>
 		<someInt>123</someInt>
 		<someString>Some string variable</someString>
 	</variables>
+</configuration>
+```
+
+Possible **invokeLambda** goal configurations
+```xml
+<configuration>
+        <!-- lambdaName required -->
+        <lambdaName>LAMBDA_NAME</lambdaName>
+        <!-- region required -->
+        <region>AWS_REGION</region>
+        <!-- version or alias (optional) -->
+	<qualifier>VER/ALIAS</qualifier>
 </configuration>
 ```

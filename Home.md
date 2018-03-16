@@ -59,7 +59,7 @@ Possible **common** configurations
 	<path>PATH_TO_LAMBDA_JAR</path>
         <!-- credential profile in ~/.aws/credentials -->
 	<profile>CREDENTIAL_PROFILE</profile>
-        <!-- you can put accessKey and secrecKey explicitly -->
+        <!-- you can also provide credentials by adding accessKey and secrecKey explicitly -->
         <accessKey>A_KEY</accessKey>
         <secretKey>A_SECRET</secretKey>
 </configuration>
@@ -95,5 +95,7 @@ Possible **invokeLambda** goal configurations
         <region>AWS_REGION</region>
         <!-- version or alias (optional) -->
 	<qualifier>VER/ALIAS</qualifier>
+        <!-- lambda payload (optional) -->
+        <payloadJson>PATH_TO_JSON</payloadJson>
 </configuration>
 ```

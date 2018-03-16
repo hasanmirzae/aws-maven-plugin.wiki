@@ -8,7 +8,22 @@
 2. **invokeLambda** (to invoke a aws lambda)
 
 ## pom.xml configuration
+
 ```xml
+<pluginRepositories>
+	<pluginRepository>
+		<id>hasanmirzae-github-aws-maven-plugin-repo</id>
+		<url>https://raw.github.com/hasanmirzae/aws-maven-plugin/mvn-repo/repository</url>
+		<layout>default</layout>
+		<snapshots>
+			<enabled>true</enabled>
+		</snapshots>
+		<releases>
+			<enabled>true</enabled>
+		</releases>
+	</pluginRepository>
+</pluginRepositories>
+
 <build>
 	<plugins>
 		<plugin>

@@ -58,7 +58,7 @@ Possible **common** configurations
 	<region>AWS_REGION</region>
 	<path>PATH_TO_LAMBDA_JAR</path>
         <!-- credential profile in ~/.aws/credentials -->
-	<profile>CREDENTIAL_PROFILE</profile>
+	<credentialProfile>CREDENTIAL_PROFILE</credentialProfile>
         <!-- you can also provide credentials by adding accessKey and secrecKey explicitly -->
         <accessKey>A_KEY</accessKey>
         <secretKey>A_SECRET</secretKey>
@@ -99,3 +99,47 @@ Possible **invokeLambda** goal configurations
         <payloadJson>PATH_TO_JSON</payloadJson>
 </configuration>
 ```
+## Example of plugin configuration
+
+```xml
+<plugin>
+<groupId>com.epam</groupId>
+<artifactId>aws-maven-plugin</artifactId>
+<version>1.0.0-SNAPSHOT</version>
+<executions>
+    <execution>
+        <id>update-function</id>
+        <phase>install</phase>
+        <configuration>
+            <path>target/lambda-1.0-SNAPSHOT.jar</path>
+            <alias>DEV</alias>
+            <variables>
+                <someIntValu>123</someIntValu>
+                <someFloatValue>123.123</someFloatValue>
+                <someStringValue>Some text</someStringValue>
+            </variables>
+        </configuration>
+        <goals>
+            <goal>updateLambda</goal>
+        </goals>
+    </execution>
+    <execution>
+        <id>invoke-function</id>
+        <phase>install</phase>
+        <configuration>
+            <payloadJson>${project.basedir}/src/main/resources/payload.json</payloadJson>
+            <qualifier>DEV</qualifier>
+        </configuration>
+        <goals>
+            <goal>invokeLambda</goal>
+        </goals>
+    </execution>
+</executions>
+<configuration>
+    <region>eu-central-1</region>
+    <lambdaName>DemoLambda</lambdaName>
+    <credentialProfile>myCredentials</credentialProfile>
+</configuration>
+</plugin>
+```
+> 
